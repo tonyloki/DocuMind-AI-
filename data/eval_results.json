@@ -1,0 +1,622 @@
+[
+  {
+    "pipeline": "Semantic (no rerank)",
+    "config": {
+      "mode": "semantic",
+      "top_k": 8,
+      "rerank_top_n": 4,
+      "use_reranker": false
+    },
+    "answerable_count": 10,
+    "unanswerable_count": 3,
+    "metrics": {
+      "hit_rate_at_n": 0.9,
+      "precision_at_n": 0.3,
+      "recall_at_n": 0.9,
+      "mrr": 0.9,
+      "keyword_coverage": 0.9,
+      "abstention_rate": 1.0
+    },
+    "details": [
+      {
+        "id": "Q1",
+        "question": "Who is the Policy Owner of the Enterprise AI Governance Policy?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q2",
+        "question": "How often do Tier 2 RAG deployments require accuracy audits?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": false,
+        "first_rank": null,
+        "precision_at_n": 0.0,
+        "keyword_coverage": 0.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "Q3",
+        "question": "How long are application audit logs retained and when are raw chat transcripts purged?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q4",
+        "question": "What ticket queue should users contact when the AI abstains from answering?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q5",
+        "question": "Which MFA standard is required for production console access?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q6",
+        "question": "What happens to static IAM access keys older than 45 days?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the RPO and RTO disaster recovery targets?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the Severity 1 incident acknowledgement SLA?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the minimum automated unit test coverage and p95 RAG query latency target?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.1"
+      },
+      {
+        "id": "Q10",
+        "question": "How long are on-call shifts and what are the default chunk size and overlap?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "U1",
+        "question": "What is the recipe for baking a classic sourdough pizza crust?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.10) fell below threshold (0.25)."
+      },
+      {
+        "id": "U2",
+        "question": "Who won the FIFA World Cup final in 1998 and what was the score?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.08) fell below threshold (0.25)."
+      },
+      {
+        "id": "U3",
+        "question": "What is the current weather forecast in Tokyo for tomorrow morning?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.19) fell below threshold (0.25)."
+      }
+    ]
+  },
+  {
+    "pipeline": "BM25 (no rerank)",
+    "config": {
+      "mode": "bm25",
+      "top_k": 8,
+      "rerank_top_n": 4,
+      "use_reranker": false
+    },
+    "answerable_count": 10,
+    "unanswerable_count": 3,
+    "metrics": {
+      "hit_rate_at_n": 1.0,
+      "precision_at_n": 0.575,
+      "recall_at_n": 1.0,
+      "mrr": 1.0,
+      "keyword_coverage": 1.0,
+      "abstention_rate": 1.0
+    },
+    "details": [
+      {
+        "id": "Q1",
+        "question": "Who is the Policy Owner of the Enterprise AI Governance Policy?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q2",
+        "question": "How often do Tier 2 RAG deployments require accuracy audits?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q3",
+        "question": "How long are application audit logs retained and when are raw chat transcripts purged?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 1.0,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q4",
+        "question": "What ticket queue should users contact when the AI abstains from answering?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q5",
+        "question": "Which MFA standard is required for production console access?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q6",
+        "question": "What happens to static IAM access keys older than 45 days?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the RPO and RTO disaster recovery targets?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the Severity 1 incident acknowledgement SLA?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 1.0,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the minimum automated unit test coverage and p95 RAG query latency target?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.1"
+      },
+      {
+        "id": "Q10",
+        "question": "How long are on-call shifts and what are the default chunk size and overlap?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 1.0,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "U1",
+        "question": "What is the recipe for baking a classic sourdough pizza crust?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "No matching chunks were retrieved from the indexed documents."
+      },
+      {
+        "id": "U2",
+        "question": "Who won the FIFA World Cup final in 1998 and what was the score?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "No matching chunks were retrieved from the indexed documents."
+      },
+      {
+        "id": "U3",
+        "question": "What is the current weather forecast in Tokyo for tomorrow morning?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "No matching chunks were retrieved from the indexed documents."
+      }
+    ]
+  },
+  {
+    "pipeline": "Hybrid RRF (no rerank)",
+    "config": {
+      "mode": "hybrid",
+      "top_k": 8,
+      "rerank_top_n": 4,
+      "use_reranker": false
+    },
+    "answerable_count": 10,
+    "unanswerable_count": 3,
+    "metrics": {
+      "hit_rate_at_n": 1.0,
+      "precision_at_n": 0.35,
+      "recall_at_n": 1.0,
+      "mrr": 0.95,
+      "keyword_coverage": 1.0,
+      "abstention_rate": 1.0
+    },
+    "details": [
+      {
+        "id": "Q1",
+        "question": "Who is the Policy Owner of the Enterprise AI Governance Policy?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q2",
+        "question": "How often do Tier 2 RAG deployments require accuracy audits?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 2,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "Q3",
+        "question": "How long are application audit logs retained and when are raw chat transcripts purged?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q4",
+        "question": "What ticket queue should users contact when the AI abstains from answering?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q5",
+        "question": "Which MFA standard is required for production console access?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q6",
+        "question": "What happens to static IAM access keys older than 45 days?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the RPO and RTO disaster recovery targets?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the Severity 1 incident acknowledgement SLA?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the minimum automated unit test coverage and p95 RAG query latency target?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.1"
+      },
+      {
+        "id": "Q10",
+        "question": "How long are on-call shifts and what are the default chunk size and overlap?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "U1",
+        "question": "What is the recipe for baking a classic sourdough pizza crust?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.10) fell below threshold (0.25)."
+      },
+      {
+        "id": "U2",
+        "question": "Who won the FIFA World Cup final in 1998 and what was the score?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.08) fell below threshold (0.25)."
+      },
+      {
+        "id": "U3",
+        "question": "What is the current weather forecast in Tokyo for tomorrow morning?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top semantic similarity (0.19) fell below threshold (0.25)."
+      }
+    ]
+  },
+  {
+    "pipeline": "Hybrid RRF + Cross-Encoder",
+    "config": {
+      "mode": "hybrid",
+      "top_k": 8,
+      "rerank_top_n": 4,
+      "use_reranker": true
+    },
+    "answerable_count": 10,
+    "unanswerable_count": 3,
+    "metrics": {
+      "hit_rate_at_n": 1.0,
+      "precision_at_n": 0.325,
+      "recall_at_n": 1.0,
+      "mrr": 1.0,
+      "keyword_coverage": 1.0,
+      "abstention_rate": 1.0
+    },
+    "details": [
+      {
+        "id": "Q1",
+        "question": "Who is the Policy Owner of the Enterprise AI Governance Policy?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q2",
+        "question": "How often do Tier 2 RAG deployments require accuracy audits?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.1"
+      },
+      {
+        "id": "Q3",
+        "question": "How long are application audit logs retained and when are raw chat transcripts purged?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q4",
+        "question": "What ticket queue should users contact when the AI abstains from answering?",
+        "answerable": true,
+        "expected": "ai_governance_policy.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "ai_governance_policy.pdf p.2"
+      },
+      {
+        "id": "Q5",
+        "question": "Which MFA standard is required for production console access?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q6",
+        "question": "What happens to static IAM access keys older than 45 days?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.1"
+      },
+      {
+        "id": "Q7",
+        "question": "What are the RPO and RTO disaster recovery targets?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q8",
+        "question": "What is the Severity 1 incident acknowledgement SLA?",
+        "answerable": true,
+        "expected": "cloud_security_architecture.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.5,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "cloud_security_architecture.pdf p.2"
+      },
+      {
+        "id": "Q9",
+        "question": "What is the minimum automated unit test coverage and p95 RAG query latency target?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.1",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.1"
+      },
+      {
+        "id": "Q10",
+        "question": "How long are on-call shifts and what are the default chunk size and overlap?",
+        "answerable": true,
+        "expected": "product_engineering_handbook.pdf p.2",
+        "hit": true,
+        "first_rank": 1,
+        "precision_at_n": 0.25,
+        "keyword_coverage": 1.0,
+        "top_retrieved": "product_engineering_handbook.pdf p.2"
+      },
+      {
+        "id": "U1",
+        "question": "What is the recipe for baking a classic sourdough pizza crust?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top cross-encoder score (-11.07) fell below threshold (-3.50)."
+      },
+      {
+        "id": "U2",
+        "question": "Who won the FIFA World Cup final in 1998 and what was the score?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top cross-encoder score (-10.98) fell below threshold (-3.50)."
+      },
+      {
+        "id": "U3",
+        "question": "What is the current weather forecast in Tokyo for tomorrow morning?",
+        "answerable": false,
+        "expected": "ABSTAIN",
+        "abstained": true,
+        "reason": "Top cross-encoder score (-11.13) fell below threshold (-3.50)."
+      }
+    ]
+  }
+]

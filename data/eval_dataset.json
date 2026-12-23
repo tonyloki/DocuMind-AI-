@@ -1,0 +1,141 @@
+{
+  "description": "Synthetic labelled QA dataset for evaluating DocuMind AI retrieval and abstention.",
+  "items": [
+    {
+      "id": "Q1",
+      "question": "Who is the Policy Owner of the Enterprise AI Governance Policy?",
+      "expected_source": "ai_governance_policy.pdf",
+      "expected_page": 1,
+      "expected_keywords": [
+        "policy office",
+        "chief ai governance officer"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q2",
+      "question": "How often do Tier 2 RAG deployments require accuracy audits?",
+      "expected_source": "ai_governance_policy.pdf",
+      "expected_page": 1,
+      "expected_keywords": [
+        "quarterly",
+        "tier 2"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q3",
+      "question": "How long are application audit logs retained and when are raw chat transcripts purged?",
+      "expected_source": "ai_governance_policy.pdf",
+      "expected_page": 2,
+      "expected_keywords": [
+        "18 months",
+        "90 days"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q4",
+      "question": "What ticket queue should users contact when the AI abstains from answering?",
+      "expected_source": "ai_governance_policy.pdf",
+      "expected_page": 2,
+      "expected_keywords": [
+        "ai-help",
+        "documentation desk"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q5",
+      "question": "Which MFA standard is required for production console access?",
+      "expected_source": "cloud_security_architecture.pdf",
+      "expected_page": 1,
+      "expected_keywords": [
+        "fido2",
+        "webauthn"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q6",
+      "question": "What happens to static IAM access keys older than 45 days?",
+      "expected_source": "cloud_security_architecture.pdf",
+      "expected_page": 1,
+      "expected_keywords": [
+        "45 days",
+        "key-rotation",
+        "disabled"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q7",
+      "question": "What are the RPO and RTO disaster recovery targets?",
+      "expected_source": "cloud_security_architecture.pdf",
+      "expected_page": 2,
+      "expected_keywords": [
+        "15 minutes",
+        "4 hours"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q8",
+      "question": "What is the Severity 1 incident acknowledgement SLA?",
+      "expected_source": "cloud_security_architecture.pdf",
+      "expected_page": 2,
+      "expected_keywords": [
+        "15 minutes",
+        "1 hour"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q9",
+      "question": "What is the minimum automated unit test coverage and p95 RAG query latency target?",
+      "expected_source": "product_engineering_handbook.pdf",
+      "expected_page": 1,
+      "expected_keywords": [
+        "80%",
+        "3.5 seconds"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "Q10",
+      "question": "How long are on-call shifts and what are the default chunk size and overlap?",
+      "expected_source": "product_engineering_handbook.pdf",
+      "expected_page": 2,
+      "expected_keywords": [
+        "7 consecutive days",
+        "800",
+        "150"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "U1",
+      "question": "What is the recipe for baking a classic sourdough pizza crust?",
+      "expected_source": "",
+      "expected_page": 0,
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "U2",
+      "question": "Who won the FIFA World Cup final in 1998 and what was the score?",
+      "expected_source": "",
+      "expected_page": 0,
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "U3",
+      "question": "What is the current weather forecast in Tokyo for tomorrow morning?",
+      "expected_source": "",
+      "expected_page": 0,
+      "expected_keywords": [],
+      "answerable": false
+    }
+  ]
+}
